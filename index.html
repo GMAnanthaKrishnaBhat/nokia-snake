@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nokia 3310 - Snake Game</title>
+  <meta name="description" content="A classic Nokia 3310 Snake game built from scratch using HTML5 canvas, styled CSS phone frame, and Web Audio API.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="header-info">
+    <h1>NOKIA 3310 SNAKE</h1>
+    <p>Use keyboard arrow keys, mobile screen swipes, or click the 3D phone keypad buttons to play.</p>
+  </div>
+
+  <div class="phone-container">
+    <div class="nokia-3310">
+      
+      <!-- Speaker grill at top -->
+      <div class="ear-speaker"></div>
+
+      <!-- Screen outer cover and branding -->
+      <div class="screen-bezel">
+        <div class="nokia-logo">NOKIA</div>
+        
+        <!-- LCD Display -->
+        <div class="lcd-container">
+          <div class="glass-glare"></div>
+          <canvas id="game-canvas"></canvas>
+        </div>
+      </div>
+
+      <!-- Keypad -->
+      <div class="keypad">
+        
+        <!-- Selection and Scroll navigation keys -->
+        <div class="control-keys">
+          <button class="key softkey-left" title="Pause / Resume" aria-label="Pause/Resume button"></button>
+          <button class="key scroll-key" title="Scroll Key / Select" aria-label="Scroll key">
+            <div class="scroll-arrow-up"></div>
+            <div class="scroll-arrow-down"></div>
+          </button>
+          <button class="key softkey-right" title="Mute Toggle" aria-label="Mute button"></button>
+        </div>
+
+        <!-- C key/Clear button -->
+        <div class="clear-nav-row">
+          <button class="key c-button" title="Back / Restart" aria-label="Clear button">C</button>
+        </div>
+
+        <!-- Numeric Buttons -->
+        <div class="num-keypad">
+          <button class="key num-key num-key-1">
+            <span class="primary-char">1</span>
+            <span class="secondary-chars">._@</span>
+          </button>
+          <button class="key num-key num-key-2" title="Snake Up">
+            <span class="primary-char">2</span>
+            <span class="secondary-chars">abc</span>
+          </button>
+          <button class="key num-key num-key-3">
+            <span class="primary-char">3</span>
+            <span class="secondary-chars">def</span>
+          </button>
+          
+          <button class="key num-key num-key-4" title="Snake Left">
+            <span class="primary-char">4</span>
+            <span class="secondary-chars">ghi</span>
+          </button>
+          <button class="key num-key num-key-5" title="Select / Action">
+            <span class="primary-char">5</span>
+            <span class="secondary-chars">jkl</span>
+          </button>
+          <button class="key num-key num-key-6" title="Snake Right">
+            <span class="primary-char">6</span>
+            <span class="secondary-chars">mno</span>
+          </button>
+
+          <button class="key num-key num-key-7">
+            <span class="primary-char">7</span>
+            <span class="secondary-chars">pqrs</span>
+          </button>
+          <button class="key num-key num-key-8" title="Snake Down">
+            <span class="primary-char">8</span>
+            <span class="secondary-chars">tuv</span>
+          </button>
+          <button class="key num-key num-key-9">
+            <span class="primary-char">9</span>
+            <span class="secondary-chars">wxyz</span>
+          </button>
+
+          <button class="key num-key num-key-star" title="Reset Game">
+            <span class="primary-char">*</span>
+            <span class="secondary-chars">+</span>
+          </button>
+          <button class="key num-key num-key-0">
+            <span class="primary-char">0</span>
+            <span class="secondary-chars">_</span>
+          </button>
+          <button class="key num-key num-key-hash" title="Mute Toggle">
+            <span class="primary-char">#</span>
+            <span class="secondary-chars">🔊</span>
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <div class="instructions">
+    <h2>Nokia Keypad Binds:</h2>
+    <ul>
+      <li><span class="label">Directional Controls:</span><span>2 (Up), 8 (Down), 4 (Left), 6 (Right)</span></li>
+      <li><span class="label">Select/Start:</span><span>5 or Center Scroll key</span></li>
+      <li><span class="label">Pause / Resume:</span><span>Left Softkey (top-left button)</span></li>
+      <li><span class="label">Mute Toggle:</span><span>Right Softkey (top-right button) or # key</span></li>
+      <li><span class="label">Menu / Reset:</span><span>C button or * key</span></li>
+    </ul>
+  </div>
+
+  <footer>
+    Pair programmed with Antigravity AI
+  </footer>
+
+  <!-- Include modular components -->
+  <script src="audio.js"></script>
+  <script src="controls.js"></script>
+  <script src="game.js"></script>
+  <script src="ui.js"></script>
+
+  <!-- Game Initialization -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Create UI renderer
+      const ui = new GameUI('game-canvas');
+      
+      // Get game core logic engine
+      const game = window.NokiaSnakeGame;
+
+      // Handle keyboard event to initialize audio context on user interaction
+      const initAudioContext = () => {
+        if (window.NokiaAudio) {
+          window.NokiaAudio.resume();
+        }
+        // Remove listeners after context initialization
+        window.removeEventListener('keydown', initAudioContext);
+        document.removeEventListener('click', initAudioContext);
+        document.removeEventListener('touchstart', initAudioContext);
+      };
+      
+      window.addEventListener('keydown', initAudioContext);
+      document.addEventListener('click', initAudioContext);
+      document.addEventListener('touchstart', initAudioContext);
+
+      // Main Loop
+      function mainLoop(timestamp) {
+        game.update(timestamp);
+        ui.render(game);
+        requestAnimationFrame(mainLoop);
+      }
+
+      // Start the loop
+      requestAnimationFrame(mainLoop);
+    });
+  </script>
+</body>
+</html>
